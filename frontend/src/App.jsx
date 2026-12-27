@@ -6,7 +6,7 @@ import MessageList from "./components/MessageList/MessageList";
 import ChatInput from "./components/ChatInput/ChatInput";
 import "./App.css";
 
-const API_BASE_URL = "https://chatgpt-clone-1-haex.onrender.com";
+const API_BASE_URL = "https://chatgpt-clone-1-haex.onrender.com/api";
 
 function App() {
   const [conversations, setConversations] = useState([]);

@@ -9,7 +9,17 @@ import { errorHandler } from "./src/Middleware/errorhandler.js";
 import dbconfig from "./db/db.config.js";
 import express from "express";
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" }));
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://nfissehagptclone.netlify.app",
+];
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
 // why did the server respond undefined when we sent the data from postman? because we didn't use the express.json() middleware to parse the incoming request body as JSON. We need to add this middleware to our express app to handle JSON data.
 app.use(express.json()); // this will parse the incoming request body as JSON
 
